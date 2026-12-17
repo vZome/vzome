@@ -65,7 +65,7 @@ pagination:
 
       {% if thumbnail != "" %}
       <div class="post-image post-image-small">
-        <a href="{{ post.data.url | relative_url }}" aria-label="Thumbnail">
+        <a href="{{ post.url | relative_url }}" aria-label="Thumbnail">
           <img src="{{ thumbnail | relative_url }}" alt="Post thumbnail">
         </a>
       </div>
@@ -74,7 +74,7 @@ pagination:
       {% unless site.feed_show_excerpt == false %}
       {% if thumbnail != "" %}
       <div class="post-image post-image-short">
-        <a href="{{ post.data.url | relative_url }}" aria-label="Thumbnail">
+        <a href="{{ post.url | relative_url }}" aria-label="Thumbnail">
           <img src="{{ thumbnail | relative_url }}" alt="Post thumbnail">
         </a>
       </div>

@@ -11,7 +11,16 @@
   <meta name="description" content="{{ description }}">
   <meta name="keywords" content="vZome,Zometool,zome,geometry,design,software,application,discrete,exact,online">
 
-  <link rel="alternate" type="application/rss+xml" title="vZome (Under Construction)" href="https://www.vzome.com/feed.xml">
+  {% assign urlStart = page.url | slice: 0, 10 %}
+  {% if urlStart == "/geometry/" %}
+    {% assign feedUrl = "https://www.vzome.com/geometry/feed.xml" %}
+  <link rel="alternate" type="application/atom+xml" title="vZome Geometry" href="https://www.vzome.com/geometry/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="vZome News" href="https://www.vzome.com/feed.xml">
+  {% else %}
+    {% assign feedUrl = "https://www.vzome.com/feed.xml" %}
+  <link rel="alternate" type="application/atom+xml" title="vZome News" href="https://www.vzome.com/feed.xml">
+  <link rel="alternate" type="application/atom+xml" title="vZome Geometry" href="https://www.vzome.com/geometry/feed.xml">
+  {% endif %}
       
   <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-Vkoo8x4CGsO3+Hhxv8T/Q5PaXtkKtu6ug5TOeNV6gBiFeWPGFN9MuhOf23Q9Ifjh" crossorigin="anonymous">
 
@@ -22,14 +31,14 @@
   <link rel="stylesheet" href="/assets/css/beautifuljekyll.css">
   <link rel="stylesheet" href="/assets/css/custom-styles.css">
 
-  <meta property="og:site_name" content="vZome (Under Construction)">
+  <meta property="og:site_name" content="vZome">
   <meta property="og:title" content="{{ title }}">
   <meta property="og:description" content="{{ description }}">
   <meta property="og:image" content="{{ image }}">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="/docs">
+  <meta property="og:url" content="https://www.vzome.com{{ page.url }}">
 
-  <link rel="canonical" href="/docs">
+  <link rel="canonical" href="https://www.vzome.com{{ page.url }}">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@vzome">
@@ -44,7 +53,7 @@
 
   <nav class="navbar navbar-expand-xl navbar-light fixed-top navbar-custom top-nav-regular">
 
-    <a class="navbar-brand navbar-brand-logo" href="https://www.vzome.com/"><img alt="vZome (Under Construction) Logo" src="/assets/vzome-6-logo.png"/></a>
+    <a class="navbar-brand navbar-brand-logo" href="https://www.vzome.com/"><img alt="vZome Logo" src="/assets/vzome-6-logo.png"/></a>
 
     <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#main-navbar" aria-controls="main-navbar" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
@@ -182,7 +191,7 @@
             </a>
           </li>
           <li class="list-inline-item">
-            <a href="https://www.vzome.com/feed.xml" title="RSS">
+            <a href="{{ feedUrl }}" title="RSS">
               <span class="fa-stack fa-lg" aria-hidden="true">
                 <i class="fas fa-circle fa-stack-2x"></i>
                 <i class="fas fa-rss fa-stack-1x fa-inverse"></i>
