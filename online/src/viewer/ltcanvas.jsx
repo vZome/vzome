@@ -227,9 +227,12 @@ export const LightedTrackballCanvas = ( props ) =>
           {/* Outside WebXRSupport, so the lights are a direct child of the scene: the glTF and VRML
               viewers' setRootScene() clears everything inside WebXRSupport's originGroup. */}
           <Lighting />
+          {/* Also outside WebXRSupport: the camera position is already in scaled-world units, so it
+              must not sit under the scaled originGroup.  The scene.add() in the camera components
+              used to move it out after mount, but solid-three re-attached it whenever a sibling
+              changed (e.g. SymmetryGeometry swapped for ShapedGeometry), scaling it twice. */}
+          <ControlledCamera aspect={aspect()} />
           <WebXRSupport xrSupported={arOffered}>
-
-            <ControlledCamera aspect={aspect()} />
 
             <TrackballControls rotationOnly={props.rotationOnly}
               rotateSpeed={props.rotateSpeed} zoomSpeed={props.zoomSpeed} panSpeed={props.panSpeed} />
