@@ -21,9 +21,9 @@ export const ControlledPerspectiveCamera = (props) =>
       cam.layers .disable( 4 );
   });
 
-  // This must run before the lookAt effect below.  solid-three first parents the camera under
-  //  WebXRSupport's scaled originGroup, and lookAt() aims from the camera's WORLD position, so a
-  //  camera created after mount (e.g. toggling perspective) would aim wrong for any off-origin target.
+  // This must run before the lookAt effect below, since lookAt() aims from the camera's WORLD
+  //  position.  The camera must be parented directly under the scene, never under WebXRSupport's
+  //  scaled originGroup (see LightedTrackballCanvas), or globalScale gets applied twice.
   createEffect( () => {
     setCamera( cam );
     // I don't know why this is necessary... I guess a camera is not added automatically
