@@ -322,13 +322,13 @@ export class RenderedManifestation implements RenderedObject {
         const normal: AlgebraicVector = panel['getNormal$']();
         if (normal.isOrigin())return;
         const zone: Axis = this.orbitSource.getAxis(normal);
-        const shape: Polyhedron = shapes.getPanelShape(panel.getVertexCount(), panel.getQuadrea(), zone, relativeVertices, oneSidedPanels);
-        if (shape == null)return;
-        this.mShape = shape;
         if (zone == null){
             this.setColor(Color.WHITE_$LI$());
             return;
         }
+        const shape: Polyhedron = shapes.getPanelShape(panel.getVertexCount(), panel.getQuadrea(), zone, relativeVertices, oneSidedPanels);
+        if (shape == null)return;
+        this.mShape = shape;
         const orn: number = zone.getOrientation();
         const orientation: AlgebraicMatrix = shapes.getSymmetry().getMatrix(orn);
         this.setOrientation(orientation);
