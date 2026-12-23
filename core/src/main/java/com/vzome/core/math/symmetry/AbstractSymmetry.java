@@ -301,25 +301,28 @@ public abstract class AbstractSymmetry implements Symmetry
             return null;
         }
         Direction canonicalOrbit = this .getSpecialOrbit( SpecialOrbit.BLACK );
-        if ( canonicalOrbit == null )
-            // the old, brute-force approach
-            for (Direction dir : orbits .getDirections() ) {
-                Axis candidate = dir .getAxis( vector );
-                if ( candidate != null )
-                {
-                    return candidate;
-                }
-            }
-        else {
+        if ( canonicalOrbit != null ) {
             // smarter: find the orientation first, then check orbits
             Axis zone = canonicalOrbit .getAxis( vector .toRealVector() );
-            int orientation = zone .getOrientation();
-            int sense = zone .getSense();
-            for (Direction orbit : orbits .getDirections()) {
-                Axis candidate = orbit .getCanonicalAxis( sense, orientation );
-                if ( AlgebraicVectors.areParallel(candidate .normal(), vector ) ) {
-                    return candidate;
+            if ( zone != null ) {
+                int orientation = zone .getOrientation();
+                int sense = zone .getSense();
+                for (Direction orbit : orbits .getDirections()) {
+                    Axis candidate = orbit .getCanonicalAxis( sense, orientation );
+                    if ( AlgebraicVectors.areParallel(candidate .normal(), vector ) ) {
+                        return candidate;
+                    }
                 }
+            }
+            // Very small vectors lose precision in toRealVector(), even evaluating to zero,
+            //  so the orientation found above may be wrong.  Fall through to the exact search.
+        }
+        // the old, brute-force approach
+        for (Direction dir : orbits .getDirections() ) {
+            Axis candidate = dir .getAxis( vector );
+            if ( candidate != null )
+            {
+                return candidate;
             }
         }
         return null;

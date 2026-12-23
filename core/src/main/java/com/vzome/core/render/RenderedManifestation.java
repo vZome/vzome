@@ -385,15 +385,14 @@ public class RenderedManifestation implements RenderedObject
         if ( normal .isOrigin() )
             return;
         Axis zone = orbitSource .getAxis( normal );
-        Polyhedron shape = shapes .getPanelShape( panel .getVertexCount(), panel .getQuadrea(), zone, relativeVertices, oneSidedPanels );
-        if ( shape == null )
-            return;
-        this .mShape = shape;  
-
         if ( zone == null ) {
             this .setColor( Color.WHITE );
             return; // this should only happen when using the bare Symmetry-based OrbitSource
         }
+        Polyhedron shape = shapes .getPanelShape( panel .getVertexCount(), panel .getQuadrea(), zone, relativeVertices, oneSidedPanels );
+        if ( shape == null )
+            return;
+        this .mShape = shape;
 
         // Not sure this is going to be correct
         int orn = zone .getOrientation();

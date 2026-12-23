@@ -234,25 +234,30 @@ export abstract class AbstractSymmetry implements Symmetry {
             return null;
         }
         const canonicalOrbit: Direction = this.getSpecialOrbit(SpecialOrbit.BLACK);
-        if (canonicalOrbit == null)for(let index=orbits.getDirections().iterator();index.hasNext();) {
+        if (canonicalOrbit != null){
+            const zone: Axis = canonicalOrbit.getAxis$com_vzome_core_math_RealVector(vector.toRealVector());
+            if (zone != null){
+                const orientation: number = zone.getOrientation();
+                const sense: number = zone.getSense();
+                for(let index=orbits.getDirections().iterator();index.hasNext();) {
+                    let orbit = index.next();
+                    {
+                        const candidate: Axis = orbit.getCanonicalAxis(sense, orientation);
+                        if (AlgebraicVectors.areParallel(candidate.normal(), vector)){
+                            return candidate;
+                        }
+                    }
+                }
+            }
+            // Very small vectors lose precision in toRealVector(), even evaluating to zero,
+            //  so the orientation found above may be wrong.  Fall through to the exact search.
+        }
+        for(let index=orbits.getDirections().iterator();index.hasNext();) {
             let dir = index.next();
             {
                 const candidate: Axis = dir.getAxis$com_vzome_core_algebra_AlgebraicVector(vector);
                 if (candidate != null){
                     return candidate;
-                }
-            }
-        } else {
-            const zone: Axis = canonicalOrbit.getAxis$com_vzome_core_math_RealVector(vector.toRealVector());
-            const orientation: number = zone.getOrientation();
-            const sense: number = zone.getSense();
-            for(let index=orbits.getDirections().iterator();index.hasNext();) {
-                let orbit = index.next();
-                {
-                    const candidate: Axis = orbit.getCanonicalAxis(sense, orientation);
-                    if (AlgebraicVectors.areParallel(candidate.normal(), vector)){
-                        return candidate;
-                    }
                 }
             }
         }

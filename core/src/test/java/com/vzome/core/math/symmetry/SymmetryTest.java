@@ -2,13 +2,16 @@
 package com.vzome.core.math.symmetry;
 
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
 import java.util.Arrays;
 
 import org.junit.Test;
 
+import com.vzome.core.algebra.AlgebraicNumber;
 import com.vzome.core.algebra.AlgebraicVector;
+import com.vzome.core.algebra.AlgebraicVectors;
 import com.vzome.core.algebra.PentagonField;
 import com.vzome.core.math.RealVector;
 
@@ -168,5 +171,37 @@ public class SymmetryTest
         blueSubgroup = symm .subgroup( "green", blueZone );
         greenSubgroup = symm .subgroup( "green", greenZone );
         assertTrue( Arrays .equals( blueSubgroup, greenSubgroup ) );
+    }
+
+    /**
+     * Repeatedly scaling a model down by 1/phi gives vectors whose coefficients grow
+     * while their values shrink, so toRealVector() loses all precision through cancellation,
+     * eventually evaluating to exactly zero.  getAxis() must still find the right zone,
+     * since a tiny panel normal used to throw a NullPointerException here.
+     * 
+     * Only the orbit and the line are checked, not the sense.  Direction.getAxis( AlgebraicVector )
+     * still decides the sense from a floating-point dot product, which suffers the same cancellation,
+     * so very tiny vectors can get the antiparallel axis.  That is harmless for panels.
+     */
+    @Test
+    public void testGetAxisForTinyVectors()
+    {
+        PentagonField field = new PentagonField();
+        IcosahedralSymmetry symm = new IcosahedralSymmetry( field );
+        AlgebraicNumber shorter = field .createPower( -1 );
+
+        for ( String color : new String[]{ "blue", "red", "yellow", "green" } ) {
+            Direction orbit = symm .getDirection( color );
+            Axis expected = orbit .getAxis( Symmetry.PLUS, 17 );
+            AlgebraicVector vector = expected .normal();
+            for ( int i = 0; i < 60; i++ ) {
+                vector = vector .scale( shorter );
+                Axis actual = symm .getAxis( vector );
+                String message = color + " scaled down " + (i+1) + " times";
+                assertNotNull( message, actual );
+                assertEquals( message, orbit, actual .getDirection() );
+                assertTrue( message, AlgebraicVectors .areParallel( expected .normal(), actual .normal() ) );
+            }
+        }
     }
 }
